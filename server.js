@@ -1,4 +1,5 @@
 // LikhDenge backend: serves the frontend and extracts text from uploaded PDFs.
+require("dotenv").config();
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
@@ -73,4 +74,6 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Could not read that PDF." });
 });
 
-app.listen(PORT, () => console.log(`LikhDenge running at http://localhost:${PORT}`));
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});
