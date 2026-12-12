@@ -7,18 +7,18 @@ jobs:
     runs-on: Ubuntu-latest
     steps:
       - name: get-repo-code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: validate js files
         run: |
-          test -f public\js\app.js
+          test -f public/js/app.js
           test -f server.js
 
       - name: validate css files
-        run: test -f public\css\styles.css
+        run: test -f public/css/styles.css
 
       - name: validate tolls files
-        run: test -f tools\make_font.py
+        run: test -f tools/make_font.py
 
       - name: validate docker files
         run: |
