@@ -1,7 +1,7 @@
 name: my first CI/CD
 on: 
   push:
-  workflow-dispatch:
+  workflow_dispatch:
 jobs:
   hello-job:
     runs-on: ubuntu-latest
