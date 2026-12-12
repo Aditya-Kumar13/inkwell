@@ -1,0 +1,24 @@
+name: Validation
+on: 
+  push:
+  workflow_dispatch:
+jobs:
+  validation-of-files:
+    runs-on: Ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: action/checkout@v4
+
+      - name: validate js files
+        run: test -f public\js\app.js
+        run: test -f server.js
+
+      - name: validate css files
+        run: test -f public\css\styles.css
+
+      - name: validate tolls files
+        run: test -f tools\make_font.py
+
+      - name: validate docker files
+        run: .Dockerignore
+        run: Dockerfile
