@@ -22,5 +22,5 @@ jobs:
 
       - name: validate docker files
         run: |
-          test -f dockerfile
-          test -f .dockerignore
+          test -f Dockerfile
+          test -f .Dockerignore
