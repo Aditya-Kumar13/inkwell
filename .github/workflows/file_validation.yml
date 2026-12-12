@@ -10,8 +10,9 @@ jobs:
         uses: action/checkout@v4
 
       - name: validate js files
-        run: test -f public\js\app.js
-        run: test -f server.js
+        run: |
+          test -f public\js\app.js
+          test -f server.js
 
       - name: validate css files
         run: test -f public\css\styles.css
@@ -20,5 +21,6 @@ jobs:
         run: test -f tools\make_font.py
 
       - name: validate docker files
-        run: .Dockerignore
-        run: Dockerfile
+        run: |
+          test -f dockerfile
+          test -f .dockerignore
