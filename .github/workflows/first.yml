@@ -5,9 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Welcome"
-        run echo "Welcome to code by steps"
+        run: echo "Welcome to code by steps"
   into:
     runs-on: ubuntu-latest
     steps:
       - name: "Introduction"
-        run echo "Hello my name is Aditya Kumar"
+        run: echo "Hello my name is Aditya Kumar"
