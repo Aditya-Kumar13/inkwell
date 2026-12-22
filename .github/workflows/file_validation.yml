@@ -26,3 +26,6 @@ jobs:
         run: |
           test -f Dockerfile
           test -f .Dockerignore
+  building_app:
+    needs: validation-of-files
+    uses: ./.github/workflows/CI.yml
