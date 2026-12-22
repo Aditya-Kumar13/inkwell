@@ -1,7 +1,9 @@
 name: Validation
 on: 
   push:
-  workflow_dispatch:
+  pull_request:
+    branches:  
+      - main
 jobs:
   validation-of-files:
     runs-on: ubuntu-latest

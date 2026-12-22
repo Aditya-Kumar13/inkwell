@@ -23,8 +23,9 @@ jobs:
       - name: installing dependencies
         run: npm ci
 
-      - name: building
-        run: npm run build
+      - name: Test application startup
+        run: |
+          timeout 10s npm start || test $? -eq 124
 
       - name: building docker image
         run: docker build -t my-app:latest .
