@@ -1,4 +1,4 @@
-"""Builds public/fonts/LikhDengeHand.ttf: a single-stroke, slightly slanted school handwriting
+"""Builds public/fonts/InkwellHand.ttf: a single-stroke, slightly slanted school handwriting
 (modelled on the notebook sample). Run: pip install fonttools shapely && python tools/make_font.py
 Each glyph is a list of pen strokes. Edit the points below to change a letter."""
 import math, os, random
@@ -110,6 +110,19 @@ up('/',260,[(20,-100),(240,760)]); up('+',340,[(40,350),(300,350)],[(170,220),(1
 up('=',340,[(40,280),(300,280)],[(40,430),(300,430)]); up('*',340,[(170,640),(170,400)],[(60,580),(280,460)],[(280,580),(60,460)])
 up('\u2022',110,[(30,300),(70,300)]); up('_',300,[(0,-60),(300,-60)])
 
+# Different drawings of the same letter. Each font file picks one, so repeated letters really change shape.
+ALT = {
+ 'a': [(400,[(0,40),(95,110)],[(70,330),(120,420),(220,430),(290,380),(300,280),(300,60),(330,45),(400,40)],[(300,260),(200,250),(110,200),(95,120),(150,60),(240,60),(300,120)])],
+ 'e': [(340,[(0,40),(50,170)],[(280,400),(200,435),(110,420),(75,350),(120,285),(220,270)],[(220,270),(120,255),(75,175),(110,90),(200,50),(290,75)],[(290,75),(340,40)])],
+ 't': [(235,[(0,40),(85,50)],[(100,700),(95,60),(130,45),(235,40)],[(10,460),(210,460)]),
+       (240,[(0,40),(80,50)],[(120,640),(100,200),(110,80),(170,45),(240,40)],[(20,420),(230,475)])],
+ 'r': [(210,[(0,40),(40,60)],[(40,430),(40,60),(75,43),(210,40)],[(40,340),(70,395),(130,430),(200,425),(240,400)])],
+ 's': [(335,[(0,40),(50,110)],[(270,400),(190,440),(110,410),(95,340),(170,280),(250,230),(290,160),(250,80),(170,45),(90,70),(60,120)],[(200,48),(335,40)])],
+ 'n': [(370,[(0,40),(40,60)],[(40,430),(40,60)],[(40,210),(120,385),(200,430),(260,335),(270,60),(310,45),(370,40)])],
+ 'o': [(390,[(0,40),(48,150)],arc(190,215,150,215,110,490),EXIT)],
+ 'g': [(420,[(0,40),(45,150)],BOWL,[(340,430),(340,-100),(300,-190),(220,-225),(120,-205),(70,-140)],[(340,40),(420,40)])],
+}
+
 # ---- building: every letter is warped, pressure-shaded and joined differently in each variant ----
 def resample(pts, step=14):
     out = [pts[0]]
@@ -148,7 +161,7 @@ def make_glyph(ch, w, strokes, joined, seed):
         shapes.append(stroke_shape(out, rnd))
     return unary_union(shapes)
 
-FAMILIES = [('LikhDenge Hand', 'LikhDengeHand.ttf', 7)] + [('LikhDenge Hand %d' % i, 'LikhDengeHand%d.ttf' % i, 100 + i) for i in range(1, 5)]
+FAMILIES = [('Inkwell Hand', 'InkwellHand.ttf', 7)] + [('Inkwell Hand %d' % i, 'InkwellHand%d.ttf' % i, 100 + i) for i in range(1, 5)]
 
 def build_font(family, fname, seed):
     slant = math.tan(math.radians(7 + (seed % 5)*1.1))
@@ -156,7 +169,9 @@ def build_font(family, fname, seed):
     empty = TTGlyphPen(None).glyph()
     glyphs['.notdef'] = glyphs['space'] = empty
     metrics['.notdef'] = (500, 0); metrics['space'] = (320, 0)
-    for ch, (w, strokes, joined) in G.items():
+    for ch, base in G.items():
+        forms = [base] + [(w2, list(st2), base[2]) for (w2, *st2) in ALT.get(ch, [])]
+        w, strokes, joined = forms[seed % len(forms)]
         geom = make_glyph(ch, w, strokes, joined, seed)
         geom = affinity.affine_transform(geom, [SX, slant, 0, 1, SHIFT, 0]).simplify(1.6)
         pen = TTGlyphPen(None)
