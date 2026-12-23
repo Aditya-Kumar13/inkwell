@@ -1,5 +1,5 @@
 {
-  "name": "inkwell",
+  "name": "LikhDenge",
   "version": "1.0.0",
   "description": "Convert PDFs and text into handwritten notes",
   "main": "server.js",

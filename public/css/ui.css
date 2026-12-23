@@ -1,4 +1,4 @@
-/* Inkwell UI v3: yellow and white, split layout (preview left, tools right). Loaded after styles.css. */
+/* LikhDenge UI v3: yellow and white, split layout (preview left, tools right). Loaded after styles.css. */
 :root,:root[data-theme="light"]{
   --bg:#ffffff;--panel:#ffffff;--soft:#fff9e3;--ink:#1d1808;--muted:#75693f;--line:#f1e6bd;
   --accent:#ffc61a;--accent-ink:#1d1808;--accent-deep:#e5a600;--stage:#fff3c2;--ring:rgba(229,166,0,.45);

@@ -1,4 +1,4 @@
-/* Inkwell frontend. Plain browser JS, no build step. */
+/* LikhDenge frontend. Plain browser JS, no build step. */
 (function(){
 "use strict";
 var FONTS=[["Caveat","Caveat"],["Kalam","Kalam"],["Patrick Hand","Patrick Hand"],["Indie Flower","Indie Flower"],["Shadows Into Light","Shadows Into Light"],["Reenie Beanie","Reenie Beanie"],["Homemade Apple","Homemade Apple"],["Nanum Pen Script","Nanum Pen"],["Gaegu","Gaegu"],["Covered By Your Grace","Covered By Your Grace"],["Rock Salt","Rock Salt"],["Gloria Hallelujah","Gloria Hallelujah"],["Architects Daughter","Architects Daughter"],["Handlee","Handlee"],["La Belle Aurore","La Belle Aurore"],["Over the Rainbow","Over the Rainbow"],["Just Another Hand","Just Another Hand"],["Zeyada","Zeyada"],["Sue Ellen Francisco","Sue Ellen Francisco"],["Waiting for the Sunrise","Waiting for the Sunrise"]];
@@ -10,17 +10,17 @@ fetch("/api/health").then(function(r){return r.ok?r.json():null}).then(function(
 try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}
 
 var fs=$("font");
-var SCALE={"Inkwell Hand":1.12,"Nothing You Could Do":1.1,"Cedarville Cursive":1.05,"Playwrite US Trad":0.8,"Playwrite GB S":0.8,"Playwrite IN":0.8,"Kristi":1.2,"Give You Glory":1.1,"Dawning of a New Day":1.1,"Oooh Baby":1.2,"Square Peg":1.2,"Grape Nuts":1.1,"Marck Script":0.95,"Mynerve":1.05};
+var SCALE={"LikhDenge Hand":1.12,"Nothing You Could Do":1.1,"Cedarville Cursive":1.05,"Playwrite US Trad":0.8,"Playwrite GB S":0.8,"Playwrite IN":0.8,"Kristi":1.2,"Give You Glory":1.1,"Dawning of a New Day":1.1,"Oooh Baby":1.2,"Square Peg":1.2,"Grape Nuts":1.1,"Marck Script":0.95,"Mynerve":1.05};
 var GROUPS=[
- ["Your handwriting",["Inkwell Hand"]],
+ ["Your handwriting",["LikhDenge Hand"]],
  ["Cursive (joined-up)",["Cedarville Cursive","Nothing You Could Do","Playwrite US Trad","Playwrite GB S","Playwrite IN","Marck Script","Kristi","Loved by the King","Give You Glory","Dawning of a New Day","Oooh Baby","Square Peg"]],
  ["Everyday print",["Schoolbell","Dekko","Mansalva","Gochi Hand","Annie Use Your Telescope","Sedgwick Ave","Delicious Handrawn","Mynerve","Swanky and Moo Moo","Grape Nuts"]],
  ["More styles",FONTS.map(function(f){return f[0]})]
 ];
 GROUPS.forEach(function(g){var og=document.createElement("optgroup");og.label=g[0];g[1].forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent=n;og.appendChild(o)});fs.appendChild(og)});
-fs.value="Inkwell Hand";
+fs.value="LikhDenge Hand";
 
-// ================= Inkwell app logic =================
+// ================= LikhDenge app logic =================
 var pages=[],curPage=0,lastO=null,dirty=false,rt=null,rid=0,MARK="\uE000";
 var SIZES={a4:[794,1123],a5:[559,794],b5:[665,945],letter:[816,1056],legal:[816,1344]};
 var FILT={scanner:{g:0,c:1.08,b:1.02},photo:{g:0,c:.94,b:1},bw:{g:1,c:1.3,b:1.06}};
@@ -122,7 +122,7 @@ function render(cb,override){
   if(!t){$("pcount").textContent="No pages yet";stage.innerHTML='<p style="color:var(--muted)">Import a PDF or type some text to see your notes here.</p>';return}
   var o=lastO=opts();
   var go=function(){if(my!==rid)return;build(t,o);if(cb)cb()};
-  var fl=[o.font];if(o.font==="Inkwell Hand")fl=fl.concat(["Inkwell Hand 1","Inkwell Hand 2","Inkwell Hand 3","Inkwell Hand 4"]);
+  var fl=[o.font];if(o.font==="LikhDenge Hand")fl=fl.concat(["LikhDenge Hand 1","LikhDenge Hand 2","LikhDenge Hand 3","LikhDenge Hand 4"]);
   Promise.all(fl.map(function(f){return document.fonts.load(o.size+'px "'+f+'"')}).concat([BANK.ready])).then(go,go);
 }
 function paper(o,G){
@@ -237,7 +237,7 @@ function parseWords(b,o){
 function hash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return h>>>0}
 function mkr(t){var r=rng(hash(t));r();r();r();return r}
 function vnoise(x,seed){var i=Math.floor(x),f=x-i,a=hash(seed+"|"+i)/4294967296,b=hash(seed+"|"+(i+1))/4294967296;f=f*f*(3-2*f);return a+(b-a)*f}
-var VARIANTS=["Inkwell Hand 1","Inkwell Hand 2","Inkwell Hand 3","Inkwell Hand 4"];
+var VARIANTS=["LikhDenge Hand 1","LikhDenge Hand 2","LikhDenge Hand 3","LikhDenge Hand 4"];
 
 // ================= glyph engine =================
 // Every letter is its own picture: either drawn from your scanned handwriting, or from the chosen font
@@ -268,7 +268,7 @@ function blur1(src,w,h,r){
   return out;
 }
 function synthInfo(o,ch,wr,color,mul,bold){
-  var fam=o.font,v=Math.floor(wr()*4),nv=Math.floor(wr()*4),fv=fam==="Inkwell Hand"?VARIANTS[v]:fam,fs=o.size*(SCALE[fam]||1)*mul;
+  var fam=o.font,v=Math.floor(wr()*4),nv=Math.floor(wr()*4),fv=fam==="LikhDenge Hand"?VARIANTS[v]:fam,fs=o.size*(SCALE[fam]||1)*mul;
   var key="s|"+fv+"|"+ch+"|"+v+"|"+nv+"|"+color+"|"+fs.toFixed(1)+"|"+(bold?1:0)+"|"+o.real+"|"+o.inkvar+"|"+o.bold;
   if(GCACHE[key])return GCACHE[key];
   var R=3,f=fs*R,c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});
@@ -320,7 +320,7 @@ function makeWord(wd,o,pix,wi,head,qb){
   var sb=o.bold+(head?0.5:0)+((wd.b||qb)?0.7:0);
   if(!glyph&&k===0&&ki===0){s.style.opacity=(1-wr()*r*0.025).toFixed(2);if(sb>0)s.style.webkitTextStroke=sb+"px currentColor";s.textContent=w;return s}
   var dens=1-ki*0.28*vnoise(wi*0.3,"ink"+pix);                              // the pen runs fuller, then drier
-  var fam=o.font==="Inkwell Hand",chars=Array.from(w),n=chars.length,BASE=o.lh-6;
+  var fam=o.font==="LikhDenge Hand",chars=Array.from(w),n=chars.length,BASE=o.lh-6;
   var slant0=(wr()-.5)*5*k,drift=(wr()-.5)*3.5*k,bpl=(wr()-.5)*2.4*k,bdr=(wr()-.5)*2.2*k;
   chars.forEach(function(ch,ci){
     var l=document.createElement("span");l.className="l";l.textContent=ch;
@@ -358,7 +358,7 @@ function renderTemplate(pg){
   var c=document.createElement("canvas");c.width=TP.W;c.height=TP.H;var x=c.getContext("2d"),cs=TP.cell;
   x.fillStyle="#fff";x.fillRect(0,0,TP.W,TP.H);x.fillStyle="#000";
   corners().forEach(function(p){x.fillRect(p[0]-28,p[1]-28,56,56)});
-  x.fillStyle="#555";x.textAlign="center";x.font="22px sans-serif";x.fillText("Inkwell handwriting template, page "+(pg+1)+" of "+NPAGES,TP.W/2,100);
+  x.fillStyle="#555";x.textAlign="center";x.font="22px sans-serif";x.fillText("LikhDenge handwriting template, page "+(pg+1)+" of "+NPAGES,TP.W/2,100);
   x.font="16px sans-serif";x.fillText("Write each character inside its box, with small letters sitting on the solid line. Use a dark pen. Print at 100%.",TP.W/2,130);
   x.fillText("Keep the page flat and upright when you photograph or scan it, with all four black squares visible.",TP.W/2,152);
   x.textAlign="left";
@@ -469,7 +469,7 @@ function rebuildBank(){
   $("bstat").textContent=n?"Captured "+n+" glyph drawings for "+chars+" characters.":"No handwriting captured yet.";
 }
 function persistBank(){
-  try{localStorage.setItem("inkwell:bank",JSON.stringify(BANK.list.map(function(g){return{ch:g.ch,t:g.t,pg:g.pg,w:g.w,h:g.h,asc:g.asc,xh:g.xh,png:g.png}})))}
+  try{localStorage.setItem("LikhDenge:bank",JSON.stringify(BANK.list.map(function(g){return{ch:g.ch,t:g.t,pg:g.pg,w:g.w,h:g.h,asc:g.asc,xh:g.xh,png:g.png}})))}
   catch(e){status("Your handwriting is captured but the browser has no room to keep it. Use Save glyphs.")}
 }
 function decodeRecs(recs){
@@ -498,7 +498,7 @@ $("tpl").onclick=function(){
   if(!J){status("The PDF library could not load. Check your internet connection.");return}
   var doc=new J({unit:"mm",format:"a4"});
   for(var p=0;p<NPAGES;p++){if(p)doc.addPage();doc.addImage(renderTemplate(p).toDataURL("image/jpeg",.95),"JPEG",0,0,210,297)}
-  doc.save("inkwell-handwriting-template.pdf");
+  doc.save("LikhDenge-handwriting-template.pdf");
 };
 $("bsave").onclick=function(){
   if(!BANK.list.length){status("Nothing to save yet.");return}
@@ -509,11 +509,11 @@ $("bload").onclick=function(){$("bfile").click()};
 $("bfile").onchange=function(){
   var f=this.files[0];this.value="";if(!f)return;
   f.text().then(function(t){var a=JSON.parse(t);if(!Array.isArray(a)||!a[0]||!a[0].png)throw 0;return setBank(a)})
-  .then(function(){persistBank();$("engine").value="bank";schedule();status("Loaded your handwriting.")}).catch(function(){status("That file isn’t a handwriting file from Inkwell.")});
+  .then(function(){persistBank();$("engine").value="bank";schedule();status("Loaded your handwriting.")}).catch(function(){status("That file isn’t a handwriting file from LikhDenge.")});
 };
-$("bclear").onclick=function(){setBank([]);try{localStorage.removeItem("inkwell:bank")}catch(e){}$("engine").value="synth";schedule();status("Removed your captured handwriting.")};
-try{var braw=localStorage.getItem("inkwell:bank");if(braw)setBank(JSON.parse(braw))}catch(e){}
-window.Inkwell={renderTemplate:renderTemplate,SLOTS:SLOTS,TP:TP,bank:BANK};
+$("bclear").onclick=function(){setBank([]);try{localStorage.removeItem("LikhDenge:bank")}catch(e){}$("engine").value="synth";schedule();status("Removed your captured handwriting.")};
+try{var braw=localStorage.getItem("LikhDenge:bank");if(braw)setBank(JSON.parse(braw))}catch(e){}
+window.LikhDenge={renderTemplate:renderTemplate,SLOTS:SLOTS,TP:TP,bank:BANK};
 
 // ---- scan look ----
 function scanBg(m,s){
@@ -873,9 +873,9 @@ $("txt").spellcheck=false;
 // ---- settings, auto-save and drafts ----
 function getS(){var s={ink:ink};IDS.forEach(function(i){var e=$(i);s[i]=e.type==="checkbox"?e.checked:e.value});return s}
 function applyS(s){IDS.forEach(function(i){var e=$(i);if(e&&s[i]!==undefined){if(e.type==="checkbox")e.checked=s[i];else e.value=s[i]}});if(s.ink)setInk(s.ink)}
-function save(){try{localStorage.setItem("inkwell:v2",JSON.stringify(getS()));localStorage.setItem("inkwell:text",text)}catch(e){}}
-function drafts(){try{return JSON.parse(localStorage.getItem("inkwell:drafts")||"{}")}catch(e){return{}}}
-function putDrafts(d){try{localStorage.setItem("inkwell:drafts",JSON.stringify(d))}catch(e){status("Couldn’t save the draft: browser storage is full or blocked.")}}
+function save(){try{localStorage.setItem("LikhDenge:v2",JSON.stringify(getS()));localStorage.setItem("LikhDenge:text",text)}catch(e){}}
+function drafts(){try{return JSON.parse(localStorage.getItem("LikhDenge:drafts")||"{}")}catch(e){return{}}}
+function putDrafts(d){try{localStorage.setItem("LikhDenge:drafts",JSON.stringify(d))}catch(e){status("Couldn’t save the draft: browser storage is full or blocked.")}}
 function listDrafts(sel){
   var d=drafts(),s=$("dsel");s.innerHTML="";
   Object.keys(d).sort(function(a,b){return d[b].ts-d[a].ts}).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k+" · "+new Date(d[k].ts).toLocaleDateString();s.appendChild(o)});
@@ -893,10 +893,10 @@ $("ddel").onclick=function(){
   var k=$("dsel").value,d=drafts();if(!d[k]){status("No saved draft selected.");return}
   delete d[k];putDrafts(d);listDrafts();status("Deleted draft “"+k+"”.");
 };
-$("reset").onclick=function(){try{localStorage.removeItem("inkwell:v2")}catch(e){}location.reload()};
+$("reset").onclick=function(){try{localStorage.removeItem("LikhDenge:v2")}catch(e){}location.reload()};
 
 text="Macroeconomics\n\n[Q] How does the knowledge of macroeconomics benefit the economic reality?\n\n[A] Macroeconomics is the **branch of economics** that studies the economy as a whole. It deals with ~~important issues~~ such as:\n\n- national income and inflation\n- unemployment and {c:#c62828}economic growth{/c}\n- __interest rates__ and international trade";
-try{var s0=JSON.parse(localStorage.getItem("inkwell:v2")||"null");if(s0)applyS(s0);var t0=localStorage.getItem("inkwell:text");if(t0!==null)text=t0}catch(e){}
+try{var s0=JSON.parse(localStorage.getItem("LikhDenge:v2")||"null");if(s0)applyS(s0);var t0=localStorage.getItem("LikhDenge:text");if(t0!==null)text=t0}catch(e){}
 listDrafts();
 $("txt").value=text;render();
 })();

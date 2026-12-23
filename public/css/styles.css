@@ -1,9 +1,9 @@
-@font-face{font-family:"Inkwell Hand";src:url("/fonts/InkwellHand.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Inkwell Hand 1";src:url("/fonts/InkwellHand1.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Inkwell Hand 2";src:url("/fonts/InkwellHand2.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Inkwell Hand 3";src:url("/fonts/InkwellHand3.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Inkwell Hand 4";src:url("/fonts/InkwellHand4.ttf") format("truetype");font-display:swap}
-/* Inkwell styles. Base rules first, then the refined layer that overrides them. */
+@font-face{font-family:"LikhDenge Hand";src:url("/fonts/LikhDengeHand.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"LikhDenge Hand 1";src:url("/fonts/LikhDengeHand1.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"LikhDenge Hand 2";src:url("/fonts/LikhDengeHand2.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"LikhDenge Hand 3";src:url("/fonts/LikhDengeHand3.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"LikhDenge Hand 4";src:url("/fonts/LikhDengeHand4.ttf") format("truetype");font-display:swap}
+/* LikhDenge styles. Base rules first, then the refined layer that overrides them. */
 :root{
   --bg:#f3efe6; --panel:#fffdf8; --ink:#1d2433; --muted:#6b6f7a; --line:#d9d2c0;
   --accent:#2b4acb; --accent-ink:#fff; --stage:#e4dfd2;
