@@ -8,6 +8,7 @@ const PORT = process.env.PORT || 3000;
 const MAX_MB = Number(process.env.MAX_UPLOAD_MB || 25);
 
 const app = express();
+app.use(express.static("public"));
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_MB * 1024 * 1024, files: 1 } });
 
 // Turn one page of pdf.js text items into paragraphs.
