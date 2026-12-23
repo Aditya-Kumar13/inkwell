@@ -1,6 +1,5 @@
 name: Validation
 on: 
-  push:
   pull_request:
     branches:  
       - main
@@ -27,5 +26,6 @@ jobs:
           test -f Dockerfile
           test -f .Dockerignore
   building_app:
+    name: building_app
     needs: validation-of-files
     uses: ./.github/workflows/CI.yml
