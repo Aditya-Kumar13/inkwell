@@ -1,4 +1,4 @@
-"""Builds public/fonts/InkwellHand.ttf: a single-stroke, slightly slanted school handwriting
+"""Builds public/fonts/LikhDengeHand.ttf: a single-stroke, slightly slanted school handwriting
 (modelled on the notebook sample). Run: pip install fonttools shapely && python tools/make_font.py
 Each glyph is a list of pen strokes. Edit the points below to change a letter."""
 import math, os, random
@@ -161,7 +161,7 @@ def make_glyph(ch, w, strokes, joined, seed):
         shapes.append(stroke_shape(out, rnd))
     return unary_union(shapes)
 
-FAMILIES = [('Inkwell Hand', 'InkwellHand.ttf', 7)] + [('Inkwell Hand %d' % i, 'InkwellHand%d.ttf' % i, 100 + i) for i in range(1, 5)]
+FAMILIES = [('LikhDenge Hand', 'LikhDengeHand.ttf', 7)] + [('LikhDenge Hand %d' % i, 'LikhDengeHand%d.ttf' % i, 100 + i) for i in range(1, 5)]
 
 def build_font(family, fname, seed):
     slant = math.tan(math.radians(7 + (seed % 5)*1.1))

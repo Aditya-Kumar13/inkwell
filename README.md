@@ -1,4 +1,4 @@
-# Inkwell
+# LikhDenge
 
 Convert PDFs or typed text into handwritten notes. Node.js backend + static frontend.
 
@@ -12,7 +12,7 @@ Convert PDFs or typed text into handwritten notes. Node.js backend + static fron
     public/css/styles.css, ui.css   Page rendering styles, then the yellow/white interface
     public/js/ui.js      Tool tabs
     public/js/app.js     Layout, editing, export, drafts
-    public/fonts/        InkwellHand*.ttf (handwriting font and 4 hand-drawn variants, built by tools/make_font.py)
+    public/fonts/        LikhDengeHand*.ttf (handwriting font and 4 hand-drawn variants, built by tools/make_font.py)
     tools/make_font.py   Edit the glyph strokes here, then run: python tools/make_font.py
 
 ## Notes
