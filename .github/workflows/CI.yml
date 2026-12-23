@@ -1,18 +1,12 @@
 name: Continuous Integration
 on: 
-  workflow_run:
-    workflows: [Validation]
-    types:
-      - completed
+  workflow_call:
 jobs:
   building_app:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: fetching repo
         uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: node setup
         uses: actions/setup-node@v7
