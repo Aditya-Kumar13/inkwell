@@ -1,0 +1,34 @@
+/* Likh Denge theme, built from the logo. Loaded after ui.css. */
+:root,:root[data-theme="light"]{
+  --navy:#1a2b47;--marigold:#e49a28;--teal:#18766f;
+  --bg:#fff;--panel:#fff;--soft:#f3f6f8;--ink:#1a2b47;--muted:#52607a;--line:#dde3ea;
+  --accent:#1a2b47;--accent-ink:#fff;--accent-deep:#18766f;--stage:#eef2f4;--ring:rgba(24,118,111,.35);
+  --shadow:0 8px 24px rgba(26,43,71,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101b2e;--panel:#152238;--soft:#1c2c47;--ink:#eef2f8;--muted:#a9b6cc;--line:#2c3d5a;
+  --accent:#e49a28;--accent-ink:#1a2b47;--accent-deep:#4fb8ac;--stage:#0b1423;--ring:rgba(79,184,172,.4)}}
+:root[data-theme="dark"]{
+  --bg:#101b2e;--panel:#152238;--soft:#1c2c47;--ink:#eef2f8;--muted:#a9b6cc;--line:#2c3d5a;
+  --accent:#e49a28;--accent-ink:#1a2b47;--accent-deep:#4fb8ac;--stage:#0b1423;--ring:rgba(79,184,172,.4)}
+body,button,.chip,.pane label,.hero small,#status{font-family:"Alegreya Sans",system-ui,sans-serif}
+body{font-size:15px}
+.top{background:var(--bg);border-bottom:2px solid var(--marigold)}
+.brand{font:700 25px/1 Alegreya,Georgia,serif;letter-spacing:0;gap:10px;white-space:nowrap}
+/* The logo is shown whole, in its own proportions. White backing keeps the navy legible in dark mode. */
+.brand img{width:64px;height:64px;object-fit:contain;flex:none;background:#fff;border-radius:6px}
+.top h1.hero{font:500 clamp(22px,2.4vw,32px)/1.15 Alegreya,Georgia,serif;letter-spacing:0}
+.pane legend{font:700 17px Alegreya,Georgia,serif;background:none}
+.tab{font-family:"Alegreya Sans",sans-serif;font-size:13px;border-radius:6px}
+.tab[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--teal)}
+.tab[aria-selected="true"]:hover{background:var(--accent);color:var(--accent-ink)}
+button,.chip,.ptool select,.pane select,.pane input[type=number],.pane input[type=text],.pane textarea,.drop{border-radius:6px}
+.pane fieldset{border-radius:8px}
+button.primary,button.primary:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:none}
+.drop:hover,.drop.over{background:var(--soft)}
+/* Offset page edges echo the book in the logo. */
+.left .page{box-shadow:5px 5px 0 var(--marigold),10px 10px 0 var(--teal)}
+@media (max-width:560px){
+  .top{grid-template-columns:1fr auto;gap:6px 10px}
+  .brand span{display:inline;font-size:22px}.brand img{width:52px;height:52px}
+  .top h1.hero{grid-row:2;grid-column:1/-1;font-size:18px}.topr{grid-row:1;grid-column:2}}
+@media print{.left .page{box-shadow:none}}
