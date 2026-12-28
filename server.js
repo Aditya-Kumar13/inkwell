@@ -1,4 +1,4 @@
-// LikhDenge backend: serves the frontend and extracts text from uploaded PDFs.
+// Inkwell backend: serves the frontend and extracts text from uploaded PDFs.
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
@@ -8,7 +8,6 @@ const PORT = process.env.PORT || 3000;
 const MAX_MB = Number(process.env.MAX_UPLOAD_MB || 25);
 
 const app = express();
-app.use(express.static("public"));
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_MB * 1024 * 1024, files: 1 } });
 
 // Turn one page of pdf.js text items into paragraphs.
@@ -74,4 +73,4 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Could not read that PDF." });
 });
 
-app.listen(PORT, () => console.log(`LikhDenge running at http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`Likh Denge running at http://localhost:${PORT}`));
